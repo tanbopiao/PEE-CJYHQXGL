@@ -1,0 +1,5 @@
+
+
+#define SOFTWAREVERSION_H 1
+#define SOFTWAREVERSION_L 3
+#define JSON_LEN 2048
