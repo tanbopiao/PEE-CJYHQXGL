@@ -17,11 +17,11 @@
 
 ##  功能特点
 
-- ✅ **多平台支持**：支持 D9、伏羲 OW、MTK、QEMU 和 PEE SP2 平台编译部署  
-- ✅ **运行状态实时采集**：周期性采样 CPU、内存占用、线程信息  
-- ✅ **接口标准化**：输出统一结构，便于上层模块接入与展示  
-- ✅ **低资源开销设计**：适配 RTOS、LiteOS 等小内核系统  
-- ✅ **易扩展性**：采集字段可配置，新增采样点无需重构主流程
+- **多平台支持**：支持 D9、伏羲 OW、MTK、QEMU 和 PEE SP2 平台编译部署  
+- **运行状态实时采集**：周期性采样 CPU、内存占用、线程信息  
+- **接口标准化**：输出统一结构，便于上层模块接入与展示  
+- **低资源开销设计**：适配 RTOS、LiteOS 等小内核系统  
+- **易扩展性**：采集字段可配置，新增采样点无需重构主流程
 
 ---
 
@@ -42,3 +42,13 @@ QEMU	qemu_oeesp2_setup.cmake
 PEE SP2	peesp2_setup.cmake
 
 可通过 -DCMAKE_TOOLCHAIN_FILE 切换目标平台配置。
+```
+
+##  功能示例
+
+### monitorctl 工具说明
+
+monitorctl 用于查询 CPU、内存、存储等系统资源使用情况，并支持 host 与 container 模式。
+执行 monitorctl -h 可查看所有资源监控相关指令。
+
+![monitorctl -h function](./docs/images/monitorctl_function.png)
