@@ -1,3 +1,7 @@
+/**
+ * @copyright Copyright (c) 2025 CSG Digital Grid Technology (Guangdong) Co., Ltd.
+ * @author Xie Jinhui
+ */
 /* Define to prevent recursive inclusion -------------------------------------*/
 #ifndef __UNIT_H
 #define __UNIT_H

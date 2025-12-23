@@ -1,4 +1,7 @@
-
+/**
+ * @copyright Copyright (c) 2025 CSG Digital Grid Technology (Guangdong) Co., Ltd.
+ * @author Xie Jinhui
+ */
 #include <unistd.h>
 #include <stdint.h>
 #include "uart.h"

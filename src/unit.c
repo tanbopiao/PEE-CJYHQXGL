@@ -1,3 +1,7 @@
+/**
+ * @copyright Copyright (c) 2025 CSG Digital Grid Technology (Guangdong) Co., Ltd.
+ * @author Xie Jinhui
+ */
 #include "unit.h"
 
 static uint8_t flag_is_running = 0;
