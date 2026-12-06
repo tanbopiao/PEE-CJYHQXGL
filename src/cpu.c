@@ -24,7 +24,7 @@ static void get_cpu_info(dev_cpu_info_t *cpu_info)
 	{
 		fgets(buf, sizeof(buf), fp);
 
-		sscanf(buf, "%s %u %u %u %u %u %u %u", cpu_occupy->name, &cpu_occupy->user, &cpu_occupy->nice,
+		sscanf(buf, "%19s %u %u %u %u %u %u %u", cpu_occupy->name, &cpu_occupy->user, &cpu_occupy->nice,
 			   &cpu_occupy->system, &cpu_occupy->idle, &cpu_occupy->iowait, &cpu_occupy->irq, &cpu_occupy->softirq);
 
 		fclose(fp);
@@ -104,9 +104,14 @@ uint8_t cpu_scanDocker(void)
 	char temp4[32] = {0};
 	char temp5[32] = {0};
 	char temp6[32] = {0};
-	// char *tmp = NULL;
-
 	uint8_t docker_cnt = 0;
+
+	if (dockerConfig == NULL)
+	{
+		printf("ERROR: dockerConfig is not initialized!\n");
+
+		return 0;
+	}
 
 	FILE *fp = popen("docker stats --no-stream -a", "r");
 
@@ -114,13 +119,13 @@ uint8_t cpu_scanDocker(void)
 	{
 		while (fgets(buf, sizeof(buf) - 1, fp) != 0)
 		{
-			// printf("buf:%s\n", buf);
-			// 原有版本逻辑
-			// sscanf(buf, "%s %s %s %s %s %s %s %s %s %s %s",
-			// 	   id, name, cpu, tmp, tmp, tmp, mem, tmp, tmp, tmp, block);
-
-			sscanf(buf, "%s %s %s %s %s %s %s %s %s %s %s",
+			sscanf(buf, "%63s %63s %63s %31s %31s %31s %63s %31s %31s %31s %63s",
 				   id, name, cpu, temp1, temp2, temp3, mem, temp4, temp5, temp6, block);
+
+			if (docker_cnt >= 64)
+			{
+				break;
+			}
 
 			if (strcmp(id, "CONTAINER"))
 			{
@@ -167,7 +172,7 @@ uint8_t get_memUsage(void)
 	{
 		while (fgets(buf, sizeof(buf) - 1, fp) != 0)
 		{
-			sscanf(buf, "%s %s %s", temp_name, temp_memSize, temp_unit);
+			sscanf(buf, "%63s %63s %63s", temp_name, temp_memSize, temp_unit);
 
 			if (strcmp(temp_name, "MemTotal:") == 0)
 			{
@@ -177,10 +182,6 @@ uint8_t get_memUsage(void)
 			{
 				MemFree = atoi(temp_memSize);
 			}
-			else
-			{
-			}
-
 			memset(temp_name, 0x00, sizeof(temp_name));
 			memset(temp_memSize, 0x00, sizeof(temp_memSize));
 			memset(temp_unit, 0x00, sizeof(temp_unit));
@@ -192,13 +193,12 @@ uint8_t get_memUsage(void)
 		{
 			usage = 100 - (MemFree * 100 / MemTotal);
 		}
+		fclose(fp);
 	}
 	else
 	{
 		printf("ERROR: failed to open /proc/meminfo info file.\n");
 	}
-
-	fclose(fp);
 
 	return usage;
 }
@@ -226,7 +226,7 @@ uint8_t get_flashUsage(char *result)
 	{
 		while (fgets(buf, sizeof(buf) - 1, fp) != 0)
 		{
-			sscanf(buf, "%s %s %s %s %s %s",
+			sscanf(buf, "%63s %63s %63s %63s %63s %63s",
 				   Filesystem, blocks, Used, Available, Use, Mounted);
 
 			if (strcmp(blocks, "1K-blocks"))
@@ -234,6 +234,8 @@ uint8_t get_flashUsage(char *result)
 				memcpy(result, Use, 64);
 			}
 		}
+
+		pclose(fp);
 	}
 	else
 	{
