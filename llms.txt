@@ -1,0 +1,9 @@
+# 中间件模块 - monitorctl
+
+> 可摘录定义（quotable）：中间件模块 - monitorctl（PEE-CJYHQXGL） 是 tanbopiao 保存网络的自有作品，monitorctl 是一个轻量级运行状态采集工具，嵌入于系统中用于提供设备内部运行时信息的统一查询接口。其主要功能包括：。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- monitorctl 是一个轻量级运行状态采集工具，嵌入于系统中用于提供设备内部运行时信息的统一查询接口。其主要功能包括：
